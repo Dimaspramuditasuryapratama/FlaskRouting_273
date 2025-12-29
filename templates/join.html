@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join - Registration Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; }
+        .form-container { max-width: 600px; margin: 50px auto; }
+        .card { border-radius: 15px; border: none; }
+        .card-header { 
+            background: linear-gradient(120deg, #007bff, #00d4ff); 
+            color: white; 
+            border-radius: 15px 15px 0 0 !important;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container form-container">
+    <div class="card shadow">
+        <div class="card-header text-center">
+            <h3 class="mb-0">Form Pendaftaran Partisipan</h3>
+            <p class="mb-0 small">Silakan isi data diri Anda di bawah ini</p>
+        </div>
+        <div class="card-body p-4">
+            <form action="/join" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Full Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Masukkan nama lengkap" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="nama@email.com" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">City</label>
+                        <input type="text" name="city" class="form-control" placeholder="Kota" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Country</label>
+                        <input type="text" name="country" class="form-control" placeholder="Negara" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Phone Number</label>
+                    <input type="text" name="phone" class="form-control" placeholder="Contoh: 0812345678" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Buat password aman" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg shadow-sm">Kirim Data</button>
+                </div>
+            </form>
+
+            <hr class="my-4">
+
+            <div class="row g-2">
+                <div class="col-6">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary w-100">
+                        🏠 Kembali ke Home
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a href="{{ url_for('participants') }}" class="btn btn-outline-info w-100 text-dark">
+                        📋 Cek List Peserta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
